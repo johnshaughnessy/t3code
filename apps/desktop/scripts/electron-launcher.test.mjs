@@ -5,7 +5,24 @@ import * as NodeOS from "node:os";
 import { assert, it } from "vite-plus/test";
 
 import { devAppPattern } from "./dev-app-cleanup.ts";
-import { makeDevelopmentEnvironmentScript } from "./electron-launcher.mjs";
+import {
+  makeDevelopmentEnvironmentScript,
+  makeProductionLauncherScript,
+} from "./electron-launcher.mjs";
+
+it("opens the production app from Finder or the Dock with its entrypoint", () => {
+  const script = makeProductionLauncherScript({
+    electronBinaryPath: "/repo/T3 Code (Alpha).app/Contents/MacOS/Electron",
+    mainEntryPath: "/repo/apps/desktop/dist-electron/main.cjs",
+    desktopRoot: "/repo/apps/desktop",
+  });
+
+  assert.include(script, "cd '/repo/apps/desktop' || exit 1");
+  assert.include(
+    script,
+    "exec '/repo/T3 Code (Alpha).app/Contents/MacOS/Electron' '/repo/apps/desktop/dist-electron/main.cjs' \"$@\"",
+  );
+});
 
 it
   // oxlint-disable-next-line t3code/no-global-process-runtime -- Native pgrep is unavailable on Windows.
