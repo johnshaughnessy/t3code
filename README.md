@@ -6,6 +6,15 @@
 
 <h1 align="center">T3 Code</h1>
 
+> [!IMPORTANT]
+> This fork's `patch-stack` branch is a linear stack of self-contained local
+> patches based on the stable release mirrored by `origin/main`. Each local commit starts with
+> `[PATCH]` and documents its intent, behavior, constraints, integration,
+> verification, and rebase notes. Use the repository-local
+> `$maintain-patch-stack` skill when authoring, updating, or publishing the
+> stack. The fork is public: keep secrets and host-specific configuration out of
+> every commit and run the bundled public-stack audit before pushing.
+
 <p align="center">The open-source control plane for coding agents.</p>
 
 <p align="center">
